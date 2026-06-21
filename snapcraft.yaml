@@ -1,0 +1,32 @@
+type: app
+name: check-kvm
+base: core26
+license: GPL-3.0
+source-code: https://github.com/xypron/check-kvm.git
+website: https://github.com/xypron/check-kvm
+version: '0.00-0'
+title: Test KVM
+summary: Check if KVM is available
+description: |
+  Check-kvm checks if the KVM device is available
+
+  The snap uses the kvm interface. Connect it manually with
+
+      sudo snap connect check-kvm:kvm
+grade: stable
+confinement: strict
+
+plugs:
+  kvm:
+    interface: kvm
+
+apps:
+  check:
+    command: usr/bin/check
+
+parts:
+  gnu-check:
+    source: .
+    plugin: autotools
+    autotools-configure-parameters:
+      - --prefix=/usr/
